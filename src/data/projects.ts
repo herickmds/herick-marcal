@@ -11,20 +11,23 @@ export const projects: Project[] = [
     name: "SaaS Empresarial",
     category: "Full Stack",
     summary:
-      "Plataforma multiusuário de gestão com autenticação, controle de acesso por perfis, regras de negócio e dashboard operacional.",
+      "Gestor B2B: clientes, produtos e pedidos com fluxo de aprovação, controle de acesso por perfis, auditoria, dashboard e API REST.",
     goal: "Demonstrar desenvolvimento Full Stack de ponta a ponta, do modelo de dados à interface.",
-    status: "em-desenvolvimento",
+    status: "publicado",
+    demoUrl: "https://saas-empresarial.vercel.app",
+    repoUrl: "https://github.com/herickmds/saas-empresarial",
     authorial: true,
-    stack: ["Node.js", "TypeScript", "React", "PostgreSQL"],
+    stack: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "Drizzle ORM", "Tailwind CSS", "Vitest"],
     features: [
-      "Autenticação",
-      "Autorização por perfis",
+      "Autenticação com sessão e token Bearer",
+      "Perfis administrador, gestor e operador",
       "Gestão de usuários",
-      "CRUD de entidades de negócio",
-      "Regras de negócio",
-      "Dashboard",
-      "API REST",
-      "Persistência em PostgreSQL",
+      "Cadastro de clientes (CNPJ validado) e produtos",
+      "Pedidos: rascunho, aprovação, faturamento e cancelamento",
+      "Limite de crédito, reserva de estoque e bloqueio de autoaprovação",
+      "Histórico de auditoria por pedido",
+      "Dashboard com faturamento mensal",
+      "API REST documentada",
     ],
     problem:
       "Pequenas e médias empresas costumam controlar operações em planilhas e ferramentas desconectadas, sem controle de acesso nem visão consolidada dos dados.",
@@ -35,14 +38,15 @@ export const projects: Project[] = [
       "Expor uma API REST documentada para integrações futuras.",
     ],
     solution:
-      "Aplicação web com backend em Node.js e TypeScript organizado por módulos de domínio, frontend em React e banco PostgreSQL. As regras de negócio ficam isoladas da camada HTTP para facilitar testes.",
+      "Aplicação Next.js em TypeScript com regras de negócio em funções puras e casos de uso que verificam permissões e gravam auditoria. As telas (server actions) e a API REST chamam os mesmos casos de uso, e o banco PostgreSQL tem migrações versionadas. Os testes rodam contra um PostgreSQL real em memória.",
     architecture: {
       description: "Monólito modular com separação clara entre domínio, aplicação e infraestrutura.",
       layers: [
-        { name: "Interface", detail: "React + TypeScript, rotas protegidas por perfil" },
-        { name: "API", detail: "REST em Node.js, validação de entrada e autenticação por token" },
-        { name: "Domínio", detail: "Casos de uso e regras de negócio independentes de framework" },
-        { name: "Dados", detail: "PostgreSQL com migrações versionadas" },
+        { name: "Interface", detail: "Next.js e React com server actions; telas adaptadas ao perfil" },
+        { name: "API", detail: "REST em /api/v1, validação com zod, token JWT e erros padronizados" },
+        { name: "Aplicação", detail: "Casos de uso com permissões, transações e auditoria" },
+        { name: "Domínio", detail: "Regras puras: máquina de estados do pedido, crédito, estoque e CNPJ" },
+        { name: "Dados", detail: "PostgreSQL (Neon) com Drizzle ORM e migrações versionadas" },
       ],
     },
     decisions: [
@@ -54,6 +58,15 @@ export const projects: Project[] = [
       {
         title: "Autorização baseada em perfis",
         description: "Permissões verificadas no backend em cada caso de uso, não apenas na interface.",
+      },
+      {
+        title: "Concorrência na aprovação",
+        description:
+          "A aprovação bloqueia as linhas de estoque com SELECT FOR UPDATE dentro de uma transação, para dois pedidos simultâneos não venderem o mesmo saldo.",
+      },
+      {
+        title: "Testes com PostgreSQL real",
+        description: "Os testes de integração usam PGlite em memória, então cobrem SQL, transações e restrições de verdade, sem mocks do banco.",
       },
     ],
     results: [],
