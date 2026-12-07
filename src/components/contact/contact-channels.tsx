@@ -42,7 +42,7 @@ export function ContactChannels({ source }: { source: string }) {
       </li>
       <li>
         <TrackedLink event="linkedin_click" eventProps={{ source }} href={contact.linkedinUrl} external className={linkClass}>
-          <ChannelBody label="LinkedIn" value="Herick Marçal dos Santos" icon={<LinkedinIcon className="h-5 w-5" />} />
+          <ChannelBody label="LinkedIn" value="in/herick-marcal" icon={<LinkedinIcon className="h-5 w-5" />} />
         </TrackedLink>
       </li>
       <li>
