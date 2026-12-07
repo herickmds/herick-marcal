@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio — Herick Marçal
 
-## Getting Started
+Portfólio profissional de **Herick Marçal**, Full Stack Software Engineer.
 
-First, run the development server:
+Stack: Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lucide, Zod e Vercel Analytics.
+
+## Rodando localmente
+
+Requer Node.js 20.9 ou superior.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # testes (Vitest)
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Conteúdo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Todo o conteúdo fica em `src/data/` (perfil, experiências, competências, projetos e serviços), em estruturas tipadas (`src/types`). Para trocar por um CMS no futuro, basta substituir esses módulos.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Projetos**: em `src/data/projects.ts`, preencha `demoUrl`, `repoUrl`, `screenshots` e `results` (somente resultados reais) e altere `status` para `"publicado"`.
+- **Currículo**: `public/resume.pdf`.
+- **Foto**: `public/images/herick-marcal.png`.
 
-## Learn More
+## Formulário de contato
 
-To learn more about Next.js, take a look at the following resources:
+`POST /api/contact` valida com Zod, aplica antispam (campo isca e tempo mínimo de preenchimento) e encaminha por e-mail via [Resend](https://resend.com). Nenhuma mensagem é armazenada. Configure as variáveis de `.env.example` na Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Analytics
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Vercel Analytics (sem cookies). Eventos: `project_view`, `project_demo_click`, `whatsapp_click`, `email_click`, `linkedin_click`, `github_click`, `resume_download`, `contact_form_submit`. O envio do formulário leva a `category` (`recrutamento`, `comercial` ou `outro`). Ative o Analytics no painel do projeto na Vercel.
 
-## Deploy on Vercel
+## Publicação
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Criar o repositório no GitHub e importar na Vercel.
+2. Definir as variáveis de ambiente (`NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`).
+3. Verificar a disponibilidade de `herickmarcal.dev`, comprar e configurar o DNS na Vercel (HTTPS automático).

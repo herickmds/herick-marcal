@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* VOICE    site pessoal de trabalho: sóbrio, direto, para recrutadores e clientes PJ
+   IDEA     a mesa de um engenheiro à noite: fundo escuro, monitores acesos, um único verde de "build ok"
+   PICTURE  a fotografia real ocupando o lado direito do primeiro ecrã; abaixo, a trajetória em escala real de tempo
+   COLOUR   fundo ink #08090a, texto grafite claro, esmeralda #34d399 como cor de ação, faixa esmeralda cheia no CTA
+   TYPE     Space Grotesk (títulos) + Inter (texto)
+   LAYOUT   laptop: texto à esquerda sobre a foto que sangra até a borda direita; celular: foto no topo, nome sobreposto */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-ink: #08090a;
+  --color-graphite-950: #0c0e0f;
+  --color-graphite-900: #121517;
+  --color-graphite-850: #171b1d;
+  --color-graphite-800: #1e2326;
+  --color-graphite-700: #2a3034;
+  --color-graphite-600: #3a4247;
+  --color-graphite-400: #8a949a;
+  --color-graphite-300: #a9b2b7;
+  --color-graphite-200: #c9d0d4;
+  --color-graphite-100: #e6eaec;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink);
+  color: var(--color-graphite-100);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-emerald-500) 35%, transparent);
+  color: #fff;
+}
+
+/* Foco visível e consistente para navegação por teclado */
+:focus-visible {
+  outline: 2px solid var(--color-emerald-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
