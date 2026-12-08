@@ -79,17 +79,19 @@ export const projects: Project[] = [
     summary:
       "Hub que recebe webhooks e consome APIs externas, processa eventos em filas de forma assíncrona e permite reprocessar falhas com rastreabilidade.",
     goal: "Demonstrar backend e integração entre sistemas com processamento assíncrono e resiliência.",
-    status: "em-desenvolvimento",
+    status: "publicado",
+    demoUrl: "https://plataforma-integracoes.vercel.app",
+    repoUrl: "https://github.com/herickmds/plataforma-integracoes",
     authorial: true,
-    stack: ["Node.js", "TypeScript", "Redis", "PostgreSQL"],
+    stack: ["Next.js", "TypeScript", "Redis (Upstash)", "PostgreSQL", "Drizzle ORM", "Vitest"],
     features: [
-      "Consumo de APIs externas",
-      "Recebimento de webhooks",
-      "Filas",
-      "Processamento assíncrono",
-      "Logs estruturados",
-      "Tratamento de erros",
-      "Reprocessamento",
+      "Webhooks com assinatura HMAC",
+      "Consumo da API externa ViaCEP",
+      "Fila no Redis",
+      "Retentativas com backoff exponencial",
+      "Fila de falhas e reprocessamento manual",
+      "Histórico e logs estruturados por evento",
+      "Painel com cenários de demonstração",
     ],
     problem:
       "Integrações síncronas entre sistemas falham silenciosamente, perdem eventos em picos de carga e dificultam saber o que aconteceu com cada requisição.",
@@ -100,24 +102,29 @@ export const projects: Project[] = [
       "Permitir reprocessar manualmente eventos com falha.",
     ],
     solution:
-      "Serviço em Node.js e TypeScript que valida e enfileira eventos no Redis, processa com workers independentes e persiste o histórico de execução no PostgreSQL.",
+      "Aplicação em Next.js e TypeScript que valida a assinatura, grava o evento no PostgreSQL, enfileira no Redis e processa depois de responder à origem, em funções serverless.",
     architecture: {
-      description: "Arquitetura orientada a eventos com filas e workers desacoplados da entrada.",
+      description: "Arquitetura orientada a eventos: a resposta ao webhook não espera o processamento.",
       layers: [
         { name: "Entrada", detail: "Endpoints de webhook com validação de assinatura" },
-        { name: "Fila", detail: "Redis com tentativas, backoff e fila de falhas" },
-        { name: "Workers", detail: "Processadores por tipo de integração" },
+        { name: "Fila", detail: "Redis com itens prontos, agendados e em andamento" },
+        { name: "Processamento", detail: "Um tratador por origem, executado após a resposta e acionado também pelo painel" },
         { name: "Histórico", detail: "PostgreSQL com status, logs e payloads de cada evento" },
       ],
     },
     decisions: [
       {
+        title: "Processamento sem servidor dedicado",
+        description:
+          "Na hospedagem serverless não há worker permanente: a fila é drenada após cada webhook e enquanto o painel acompanha eventos pendentes.",
+      },
+      {
         title: "Idempotência por chave de evento",
         description: "Evita efeitos duplicados quando um mesmo evento é entregue ou reprocessado mais de uma vez.",
       },
       {
-        title: "Fila de falhas separada",
-        description: "Eventos que esgotam as tentativas ficam isolados para análise e reprocessamento manual.",
+        title: "Falhas isoladas para análise",
+        description: "Erros permanentes ou tentativas esgotadas marcam o evento como falho no banco, com o motivo, até o reprocessamento manual.",
       },
     ],
     results: [],
